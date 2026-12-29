@@ -1,0 +1,29 @@
+# PilotHowe.github.io
+
+用浏览器直接打开 `index.html` 即可。站点无需构建，保留同级的 `projects.js` 和 `assets/` 目录即可使用。
+
+## 修改页面
+
+三页的文案、图片描述、导航名称和链接都集中在 `projects.js`。署名、两幅技术线稿和页脚的两只飞鸟由 `index.html` 中的 SVG 绘制。
+
+| 页面 | 地址 | 编辑位置 |
+| --- | --- | --- |
+| 首页 | `#home` 或空地址片段 | `SITE_CONFIG.home` 中的 `greeting`、`bio`、`thoughtTitle` 和 `thoughts`。数组中的每项是一段，可用 `\n` 换行。 |
+| 未来工作 | `#work`，兼容 `#ai` | `WORK_SECTION.intro` 和 `projects`。插件搭子、ArchExplorer 按顺序对应两幅线稿。 |
+| 未来教育 | `#education`，兼容 `#parenting` | `EDUCATION_SECTION.intro` 和 `featured`。小金鱼躲猫猫的说明、仓库、下载链接和互动文字均在这里。 |
+
+找鱼场景在 `featured.plates` 中。每张图用 `x`、`y` 标出小金鱼中心距左边、上边的百分比。换图时同步更新坐标、图片描述、提示和答案。点击或轻触插画找鱼，也可以用按钮查看提示和答案。插画获得键盘焦点时，按回车可切换答案圈。
+
+## 更换封面
+
+用新的竖幅 JPEG 覆盖 `assets/cover.jpg`。页面按 4∶5 居中裁切，建议在主体四周留出空间。更新 `SITE_CONFIG.home.coverPhoto.alt` 供屏幕阅读器使用。可在 `caption` 填写图注，留空则隐藏。
+
+当前封面由内置 imagegen 生成，人物为虚构背影。使用的完整提示词如下。
+
+> Portrait 4:5 edge-to-edge 35mm color film photograph for a personal letter. The top two thirds are open luminous powder-blue sky, with soft wisps and a low bank of sunlit cream clouds far away. A breeze ripples through pale golden wild grasses on a gently sloping hill, seed heads catching warm late afternoon light. On the crest near the lower left third, a distant adult in an off-white shirt and a small child in a muted vermilion sweater sit side by side with their backs to the camera, looking out across the open country. Fictional figures, tiny in the landscape, the seated adult only 8 percent of frame height, faces unseen. Above and beyond them, four distinct small dark birds in flight, naturally and irregularly scattered at different heights and depths against the blue, varying wing angles, one slightly closer, clearly readable silhouettes drifting into the distance. No formation, no orderly rows, no strings, wires, lines, trails or tethers. Let the enormous sky and windswept grassland hold the scene. Candid, quiet, airy Japanese travel photography, slightly faded Fujicolor print, gentle fine grain, warm highlights, natural restrained colors. No other people, buildings, text, borders, illustration or HDR.
+
+## 标题字体
+
+中文标题使用 [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) 的 600 字重，正文沿用系统无衬线字体。本地文件 `assets/noto-serif-sc.woff2` 是按三页文案生成的字体子集，遵循 [SIL Open Font License 1.1](assets/OFL.txt)。
+
+新增汉字后，可用 Google Fonts 的 `text` 参数提交去重后的字符，选择 Noto Serif SC 的 600 字重，下载返回样式中的 WOFF2 文件并替换原文件。核对字体字符映射表是否包含所有新增字符，再在浏览器中检查各页标题。

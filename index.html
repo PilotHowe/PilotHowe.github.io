@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="">
+  <title></title>
+  <style>
+    @font-face {
+      font-family: "Noto Serif SC";
+      src: url("./assets/noto-serif-sc.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #fcfbf8;
+      --ink: #252e35;
+      --body: #444e56;
+      --muted: #68727a;
+      --red: #d44c39;
+      --blue: #35678c;
+      --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body, h1, h2, p, figure { margin: 0; }
+    html, body { background: transparent; }
+    body {
+      color: var(--body);
+      font: 16px/1.95 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+    a, button { transition: color .18s; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+    ::selection { background: #dceaf4; }
+    svg { display: block; }
+    [hidden] { display: none !important; }
+    .canvas { background: var(--paper); min-height: 100vh; }
+    .page { max-width: 1096px; margin: auto; padding: 0 52px; }
+    header, nav, footer, .links, .github, .controls, .choices {
+      display: flex;
+      align-items: center;
+    }
+    header { padding-top: 42px; justify-content: space-between; }
+    .signature { color: var(--ink); }
+    .signature svg { width: 92px; }
+    nav { gap: clamp(22px, 3vw, 38px); font-size: 15px; color: #535d65; }
+    nav a, .choices button { position: relative; padding: 7px 0; white-space: nowrap; }
+    nav a[aria-current], .choices [aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+    nav a[aria-current]::after, .choices [aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto -2px 2px;
+      height: 4px;
+      border-top: 2px solid var(--red);
+      border-radius: 50%;
+      transform: rotate(-3deg);
+    }
+    .github { gap: 7px; font-family: "Segoe UI", Arial, sans-serif; }
+    .github svg { width: 17px; height: 17px; }
+    main { margin-top: clamp(68px, 7.5vw, 104px); }
+    h1, h2 { font: 600 38px/1.45 var(--serif); color: var(--ink); }
+    h2 { font-size: 22px; }
+    p { text-wrap: pretty; }
+    p + p { margin-top: 14px; }
+    .home {
+      display: grid;
+      grid-template-columns: 1fr 39%;
+      gap: 9%;
+      align-items: center;
+    }
+    .letter { max-width: 28em; font-size: 17px; letter-spacing: .018em; }
+    .letter h1 {
+      font-size: clamp(36px, 4.1vw, 49px);
+      margin-bottom: 30px;
+      letter-spacing: -.035em;
+    }
+    .name { font: italic 1.19em/1 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
+    .name::after {
+      content: "";
+      display: inline-block;
+      width: .118em;
+      aspect-ratio: 1;
+      margin-left: .09em;
+      background: var(--red);
+      border-radius: 50%;
+    }
+    .note { margin-top: 48px; }
+    .letter p { white-space: pre-line; }
+    .note h2 { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .note h2::after { content: ""; width: 38px; height: 1px; background: #b5bbbe; }
+    .print {
+      padding: 10px;
+      margin: 0 8px 0 0;
+      background: white;
+      transform: rotate(2.4deg);
+      box-shadow: 0 1px 3px #4431171a, 0 7px 16px -6px #44311722, 0 24px 42px -18px #44311723;
+    }
+    .print img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .print figcaption { padding: 12px 4px 2px; color: var(--muted); font-size: 14px; text-align: center; }
+    .print figcaption:empty { display: none; }
+    footer {
+      margin-top: clamp(64px, 7vw, 104px);
+      padding-bottom: 44px;
+      gap: 24px;
+      font: 14px Georgia, serif;
+      color: var(--muted);
+    }
+    .horizon { flex: 1; position: relative; height: 54px; }
+    .horizon::before {
+      content: "";
+      position: absolute;
+      inset: 50% 48px auto 0;
+      height: 1px;
+      background: linear-gradient(to right, #d4d6d2 calc(100% - 120px), transparent);
+    }
+    .horizon svg { position: absolute; right: 0; top: 0; width: 90px; color: #657883; }
+    .intro { margin-top: 12px; font-size: 17px; text-wrap: pretty; }
+    .links { gap: 28px; font-size: 15px; color: var(--blue); }
+    .links a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #a5bdcb; }
+    .links a:hover, nav a:hover, button:hover { color: #b44231; }
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11%;
+      margin-top: 36px;
+    }
+    .diagram {
+      width: 180px;
+      padding: 8px 16px;
+      margin: 0 0 24px -16px;
+      color: var(--blue);
+      background: radial-gradient(#c4d1d9 .8px, transparent 1px) 0 0 / 12px 12px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      fill: var(--paper);
+    }
+    .projects article { display: flex; flex-direction: column; align-items: flex-start; }
+    .projects h2 { margin-bottom: 14px; font-size: 26px; }
+    .projects p:first-of-type { color: var(--ink); font-weight: 500; }
+    .projects h2 a:hover { color: var(--blue); }
+    .projects .links { gap: 6px 18px; flex-wrap: wrap; margin-top: auto; padding-top: 20px; }
+    .type { color: var(--muted); font: 13px/1.6 ui-monospace, Consolas, monospace; }
+    .education { display: grid; grid-template-columns: 36% 1fr; gap: 7%; align-items: center; margin-top: 40px; }
+    .education h2 { font-size: 28px; margin-bottom: 14px; }
+    .education .links { flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
+    .tagline { text-wrap: balance; color: var(--blue); font-size: 17px; margin-bottom: 24px; }
+
+    .art { position: relative; display: block; width: 100%; cursor: crosshair; }
+    .art img { display: block; width: 100%; aspect-ratio: 3 / 2; }
+    .art::after {
+      content: "";
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 11%;
+      aspect-ratio: 1;
+      border: 3px solid white;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 5px #36363177, inset 0 0 4px #36363166;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .art.found::after { opacity: 1; }
+    .controls { justify-content: space-between; margin-top: 12px; font-size: 15px; }
+    .choices { gap: 20px; }
+    .help { color: var(--blue); }
+    #reply { min-height: 2em; margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+    @media (min-width: 951px) and (max-height: 810px) {
+      header { padding-top: 32px; }
+      main { margin-top: 72px; }
+      footer { margin-top: 50px; padding-bottom: 24px; }
+    }
+    @media (max-width: 950px) {
+      .page { padding: 0 36px; }
+      .home { gap: 6%; }
+      .letter { font-size: 16px; }
+      .note { margin-top: 32px; }
+      .letter h1 { margin-bottom: 22px; }
+      .education { grid-template-columns: 39% 1fr; gap: 5%; }
+      h1 { font-size: 32px; }
+      .projects { gap: 7%; }
+    }
+    @media (max-width: 740px) {
+      .page { max-width: 580px; padding: 0 24px; }
+      header { padding-top: 24px; }
+      .signature svg { width: 70px; }
+      nav { gap: 18px; font-size: 14px; }
+      main { margin-top: 54px; }
+      .home, .projects, .education { grid-template-columns: 1fr; gap: 46px; }
+      .letter { max-width: none; }
+      .print { width: 88%; max-width: 360px; margin: 0 auto; padding: 8px; }
+      .note h2 { font-size: 20px; margin-bottom: 12px; }
+      .education { gap: 28px; }
+      .education .links { margin-top: 18px; }
+      .tagline { margin-bottom: 16px; }
+      .diagram { width: 150px; margin-bottom: 14px; }
+      .projects h2 { font-size: 23px; }
+      footer { margin-top: 54px; padding-bottom: 28px; gap: 14px; }
+      .intro { font-size: 16px; }
+      .education h2 { font-size: 23px; }
+    }
+    @media (max-width: 480px) {
+      .page { padding: 0 21px; }
+      .signature svg { width: 60px; }
+      nav { gap: 14px; font-size: 13px; }
+      .github svg { display: none; }
+      .choices { gap: 16px; }
+      .controls { font-size: 14px; }
+    }
+    @media (max-width: 365px) {
+      .page { padding: 0 16px; }
+      nav { gap: 10px; }
+      .signature svg { width: 46px; }
+      .letter h1 { font-size: 32px; }
+    }
+    @media (max-width: 342px) {
+      .letter p { font-size: 15px; letter-spacing: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="canvas">
+  <div class="page">
+    <header>
+      <a class="signature" href="#home">
+        <svg viewBox="0 0 116 56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-7 58 28)" stroke-width="3.3">
+            <path d="M7 17C13 10 25 2 22 10L7 44Q9 39 13 34M3 29Q22 23 45 21M46 6C37 19 25 45 30 46Q34 47 43 33"/>
+            <path d="M50 26C42 28 38 43 45 42C51 42 58 28 53 26C49 24 47 37 64 28Q56 49 65 40L76 27C67 48 81 45 86 29C87 25 83 30 87 33C91 36 103 29 100 27C96 23 85 41 94 42Q101 43 113 34"/>
+          </g>
+        </svg>
+      </a>
+      <nav>
+        <a href="#home"></a>
+        <a href="#work"></a>
+        <a href="#education"></a>
+        <a class="github" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.19 3.09c0 4.43-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.13v3.15c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+          </svg>
+          <span></span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="home" data-route="home">
+        <div class="letter">
+          <h1><span id="greeting"></span> <span class="name"></span></h1>
+          <div id="bio"></div>
+          <div class="note"><h2></h2></div>
+        </div>
+        <figure class="print">
+          <img alt="">
+          <figcaption></figcaption>
+        </figure>
+      </section>
+
+      <section data-route="work" hidden>
+        <h1></h1>
+        <p class="intro"></p>
+        <div class="projects">
+          <article>
+            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
+              <g transform="translate(3 1) rotate(-7 64 40)">
+                <path d="M7 11h75v48H7z" fill="#e5eef4"/>
+                <path d="M15 19h75v48H15zM23 27h75v48H23z"/>
+                <path d="M31 37h22m-22 8h37m-37 8h30m-30 8h16" />
+                <circle cx="94" cy="36" r="24" fill="#f9f7ef"/>
+                <path d="M111 53l20 20" stroke-width="5"/>
+                <path d="M82 35l9 10 16-19" stroke="#d44c39" stroke-width="3" fill="none"/>
+              </g>
+            </svg>
+          </article>
+          <article>
+            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
+              <path d="M19 45L74 74 130 44 75 15Z" fill="none" stroke-dasharray="3 4"/>
+              <path d="M19 45L75 15 130 44 75 74" fill="none" stroke="#d44c39" stroke-width="2.5"/>
+              <g id="node">
+                <path d="M6 40l13-7 13 7v14l-13 7-13-7z" fill="#e5eef4"/>
+                <path d="M6 40l13 7 13-7-13-7zM19 47v14"/>
+              </g>
+              <use href="#node" x="111"/><use href="#node" x="55" y="24"/>
+              <use href="#node" x="56" y="-29" style="color:var(--red)" stroke="#d44c39"/>
+              <path d="M62 11L75 4l13 7-13 7z" fill="#f8c3ac" stroke="#d44c39"/>
+            </svg>
+          </article>
+        </div>
+        <template id="project">
+          <h2><a target="_blank" rel="noopener noreferrer"></a></h2>
+          <p></p><p></p>
+          <div class="links">
+            <a target="_blank" rel="noopener noreferrer"></a>
+            <span class="type"></span>
+          </div>
+        </template>
+      </section>
+
+      <section data-route="education" hidden>
+        <h1></h1>
+        <p class="intro"></p>
+        <div class="education">
+          <div>
+            <h2></h2>
+            <p class="tagline"></p>
+            <p id="description"></p>
+            <p id="mechanism"></p>
+            <div class="links">
+              <a id="repo" target="_blank" rel="noopener noreferrer"></a>
+              <a id="download"></a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="art" aria-describedby="reply"><img alt=""></button>
+            <div class="controls">
+              <div class="choices" role="group"></div>
+              <div class="choices help">
+                <button type="button" id="hint"></button>
+                <button type="button" id="answer"></button>
+              </div>
+            </div>
+            <p id="reply" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="credit"></span>
+      <div class="horizon" aria-hidden="true">
+        <svg viewBox="0 0 90 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 12Q16 12 22 18Q24 11 35 7" stroke-width="1.6"/>
+          <path d="M56 9Q61 8 65 11Q68 6 74 5" stroke-width="1.3"/>
+        </svg>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="./projects.js"></script>
+<script>
+  const { name: author, description, navLabel, githubLabel, githubUrl, home } = window.SITE_CONFIG;
+  const pages = { home, work: window.WORK_SECTION, education: window.EDUCATION_SECTION };
+  const { featured: book } = pages.education;
+  const { game } = book;
+  const $ = selector => document.querySelector(selector);
+
+  $('meta[name="description"]').content = description;
+  $(".signature").setAttribute("aria-label", author + " " + home.title);
+  $("nav").setAttribute("aria-label", navLabel);
+  for (const [route, page] of Object.entries(pages)) {
+    $(`nav a[href="#${route}"]`).textContent = page.title;
+    if (route !== "home") {
+      const section = $(`section[data-route="${route}"]`);
+      section.querySelector("h1").textContent = page.title;
+      section.querySelector(".intro").textContent = page.intro;
+    }
+  }
+  $(".github span").textContent = githubLabel;
+  $(".github").href = githubUrl;
+  $("#credit").textContent = "© " + new Date().getFullYear() + " " + author;
+  $("#greeting").textContent = home.greeting;
+  $(".name").textContent = author;
+  $(".note h2").textContent = home.thoughtTitle;
+  function addParagraphs(container, lines) {
+    for (const line of lines) {
+      const p = document.createElement("p");
+      p.textContent = line;
+      container.append(p);
+    }
+  }
+  addParagraphs($("#bio"), home.bio);
+  addParagraphs($(".note"), home.thoughts);
+  $(".print img").src = home.coverPhoto.src;
+  $(".print img").alt = home.coverPhoto.alt;
+  $(".print figcaption").textContent = home.coverPhoto.caption;
+
+  pages.work.projects.forEach((project, index) => {
+    const article = $(".projects").children[index];
+    article.append($("#project").content.cloneNode(true));
+    article.querySelectorAll("a").forEach(a => a.href = project.repoUrl);
+    article.querySelector("h2 a").textContent = project.name;
+    article.querySelector("p").textContent = project.summary;
+    article.querySelector("p + p").textContent = project.detail;
+    article.querySelector(".links a").textContent = githubLabel + " / " + project.repoSlug;
+    article.querySelector(".type").textContent = project.type;
+  });
+
+  $(".education h2").textContent = book.name;
+  $(".tagline").textContent = book.tagline;
+  $("#description").textContent = book.description;
+  $("#mechanism").textContent = book.mechanism;
+  $("#repo").textContent = githubLabel + " / " + book.repoSlug;
+  $("#download").textContent = book.downloadLabel;
+  $("#repo").href = book.repoUrl;
+  $("#download").href = book.downloadUrl;
+
+  const art = $(".art");
+  const scenes = $(".controls .choices");
+  scenes.setAttribute("aria-label", game.scenes);
+  let plate;
+  let mode;
+  function respond(next) {
+    mode = next;
+    art.classList.toggle("found", mode === "answer");
+    $("#reply").textContent = plate[mode] || game.prompt;
+    $("#answer").textContent = mode === "answer" ? game.hideAnswer : game.answer;
+    $("#hint").textContent = mode === "hint" ? game.hideHint : game.hint;
+  }
+  function choose(scene) {
+    plate = scene;
+    $(".art img").src = scene.image;
+    $(".art img").alt = scene.alt;
+    art.setAttribute("aria-label", scene.alt + " " + game.keyboard);
+    art.style.setProperty("--x", scene.x + "%");
+    art.style.setProperty("--y", scene.y + "%");
+    Array.from(scenes.children).forEach((button, i) => {
+      button.setAttribute("aria-pressed", book.plates[i] === scene);
+    });
+    respond("");
+  }
+  for (const scene of book.plates) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = scene.label;
+    button.onclick = () => choose(scene);
+    scenes.append(button);
+  }
+  $("#hint").onclick = () => respond(mode === "hint" ? "" : "hint");
+  $("#answer").onclick = () => respond(mode === "answer" ? "" : "answer");
+  art.onclick = event => {
+    if (!event.detail || mode === "answer") return $("#answer").click();
+    const box = art.getBoundingClientRect();
+    const dx = event.clientX - box.left - box.width * plate.x / 100;
+    const dy = event.clientY - box.top - box.height * plate.y / 100;
+    if (Math.hypot(dx, dy) <= Math.max(22, box.width * .05)) {
+      respond("answer");
+      $("#reply").textContent = game.found + plate.answer;
+    } else {
+      respond("");
+      $("#reply").textContent = game.miss;
+    }
+  };
+
+  function showPage() {
+    const hash = location.hash.slice(1);
+    const page = hash === "ai" ? "work" : hash === "parenting" ? "education" : hash;
+    const route = Object.hasOwn(pages, page) ? page : "home";
+    for (const link of document.querySelectorAll('nav a[href^="#"]')) {
+      if (link.hash === "#" + route) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    for (const section of document.querySelectorAll("[data-route]")) {
+      section.hidden = section.dataset.route !== route;
+    }
+    if (route === "education" && !plate) choose(book.plates[0]);
+    document.title = route === "home" ? author : pages[route].title + " · " + author;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showPage);
+  showPage();
+</script>
+</body>
+</html>
