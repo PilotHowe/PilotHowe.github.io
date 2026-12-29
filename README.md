@@ -4,12 +4,12 @@
 
 ## 修改页面
 
-三页的文案、图片描述、导航名称和链接都集中在 `projects.js`。署名、两幅技术线稿和页脚的两只飞鸟由 `index.html` 中的 SVG 绘制。
+三页的文案、图片描述、导航名称和链接都集中在 `projects.js`。署名、四幅项目线稿和页脚的两只飞鸟由 `index.html` 中的 SVG 绘制。
 
 | 页面 | 地址 | 编辑位置 |
 | --- | --- | --- |
 | 首页 | `#home` 或空地址片段 | `SITE_CONFIG.home` 中的 `greeting`、`bio`、`thoughtTitle` 和 `thoughts`。数组中的每项是一段，可用 `\n` 换行。 |
-| 未来工作 | `#work`，兼容 `#ai` | `WORK_SECTION.intro` 和 `projects`。插件搭子、ArchExplorer 按顺序对应两幅线稿。 |
+| 未来工作 | `#work`，兼容 `#ai` | `WORK_SECTION.intro` 和 `projects`。插件搭子、ArchExplorer、Skill Scout 和 Product Insight Research 依次对应四幅线稿。新增项目时，在 `index.html` 的 `.projects` 中按相同顺序添加一个带线稿的 `<article>`。 |
 | 未来教育 | `#education`，兼容 `#parenting` | `EDUCATION_SECTION.intro` 和 `featured`。小金鱼躲猫猫的说明、仓库、下载链接和互动文字均在这里。 |
 
 找鱼场景在 `featured.plates` 中。每张图用 `x`、`y` 标出小金鱼中心距左边、上边的百分比。换图时同步更新坐标、图片描述、提示和答案。点击或轻触插画找鱼，也可以用按钮查看提示和答案。插画获得键盘焦点时，按回车可切换答案圈。

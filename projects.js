@@ -44,6 +44,22 @@ window.WORK_SECTION = {
       type: "Agent Skill",
       repoSlug: "ArchExplorer",
       repoUrl: "https://github.com/PilotHowe/ArchExplorer"
+    },
+    {
+      name: "Skill Scout",
+      summary: "想给 AI 添一项本领，先看看别人怎么做。",
+      detail: "它会找出几款开源技能，读一读说明和脚本，标出哪些操作需要留心。你可以顺着源码链接，判断哪些适合直接用，哪些只借鉴其中几步。",
+      type: "Agent Skill",
+      repoSlug: "skill-scout",
+      repoUrl: "https://github.com/PilotHowe/skill-scout"
+    },
+    {
+      name: "Product Insight Research",
+      summary: "两款产品都说支持权限控制，差别在哪儿？",
+      detail: "从一个具体问题出发，对照官方文档、客户案例和用户反馈，拆解一款产品，或比较几款产品。哪些有据可查，哪些还得亲手试，报告里会分开写。",
+      type: "Agent Skill",
+      repoSlug: "product-insight-research",
+      repoUrl: "https://github.com/PilotHowe/product-insight-research"
     }
   ]
 };
