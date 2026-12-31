@@ -9,10 +9,19 @@
 | 页面 | 地址 | 编辑位置（`SITE_CONTENT.<zh\|en>`） |
 | --- | --- | --- |
 | 首页 | `#home` 或空地址片段 | `site.home` 中的 `greeting`、`bio`、`thoughtTitle` 和 `thoughts`。数组中的每项是一段，可用 `\n` 换行。 |
-| 未来工作 / Future Work | `#work`，兼容 `#ai` | `work.intro` 和 `work.projects`。插件搭子、ArchExplorer、Skill Scout 和 Product Insight Research 依次对应四幅线稿。新增项目时，在 `index.html` 的 `.projects` 中按相同顺序添加一个带线稿的 `<article>`。 |
-| 未来教育 / Future Education | `#education`，兼容 `#parenting` | `education.intro` 和 `education.featured`。小金鱼躲猫猫的说明、仓库、下载链接和互动文字均在这里。 |
+| 未来工作 / Future Work | `#work`，兼容 `#ai` | `work.intro` 和 `work.groups`。按工作场景分为「01 开源探索」与「02 产品洞察」两组；在 `projects.js` 中新增分类或 Skill 会自动渲染，可选填 `diagram` 匹配对应线稿。 |
+| 未来教育 / Future Education | `#education`，兼容 `#parenting` | `education.intro`、`education.groups`、`education.bookshelf`（01 鱼仔书房）和 `education.featured`（02 亲子小发明：小金鱼躲猫猫）。 |
 
 找鱼场景在 `featured.plates` 中。每张图用 `x`、`y` 标出小金鱼中心距左边、上边的百分比。换图时同步更新坐标、图片描述、提示和答案。点击或轻触插画找鱼，也可以用按钮查看提示和答案。插画获得键盘焦点时，按回车可切换答案圈。
+
+## 鱼仔的小书房：展示态与维护态
+
+`bookshelf/` 目录包含绘本书架的全部文件，通过「静态数据快照 + 双运行态」区分公开展示与作者维护：
+
+- **公开展示态（默认）**：`bookshelf/index.html` 及嵌入在「未来教育」页中的书架（`?embed=1`）均为严格只读模式，隐藏所有添加、编辑、上传封面和备份按钮，仅读取仓库中的 `bookshelf/data.js`，不读不写访客浏览器的 `localStorage`。
+- **作者维护态**：在本地打开 `bookshelf/admin.html`（或访问 `bookshelf/index.html?mode=edit`）进入维护态，可添加/编辑书籍、上传实拍封面和记录共读足迹（修改暂存在当前浏览器中，不会改写线上仓库）。
+- **陪读指导**：书目 9《太阳，请醒来吧！》和 12《宝宝的肚脐在哪里？》分别对应 `bookshelf/guides/sun-1.jpg` 至 `sun-5.jpg` 和 `belly-1.jpg` 至 `belly-3.jpg`。新增图卡时，在 `bookshelf/index.html` 的 `guides` 中按书目编号填写文件名前缀和各页标题。图卡独立于书目备份。
+- **发布更新**：维护完成后点击顶部「导出 data.js」，用下载的 `data.js` 覆盖仓库中的 `bookshelf/data.js` 并 `git push`，线上展示态即自动同步。
 
 ## 访问统计（Umami）
 

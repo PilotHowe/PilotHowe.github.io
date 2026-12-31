@@ -95,8 +95,9 @@
       color: #c5cac8;
     }
     main { margin-top: clamp(68px, 7.5vw, 104px); }
-    h1, h2 { font: 600 38px/1.45 var(--serif); color: var(--ink); }
+    h1, h2, h3 { font: 600 38px/1.45 var(--serif); color: var(--ink); }
     h2 { font-size: 22px; }
+    h3 { font-size: 24px; }
     p { text-wrap: pretty; }
     p + p { margin-top: 14px; }
     .home {
@@ -198,13 +199,83 @@
     .projects {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 56px 11%;
-      margin-top: 36px;
+      gap: 48px 10%;
+      margin-top: 28px;
+    }
+    .group-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 24px 0 38px;
+    }
+    .group-nav button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border: 1px solid #dfdfd8;
+      border-radius: 999px;
+      background: #f9f8f3;
+      font-size: 13.5px;
+      color: var(--body);
+      transition: border-color .18s, color .18s, background-color .18s;
+    }
+    .group-nav button:hover {
+      border-color: #b7c6d0;
+      background: #f2f6f8;
+      color: var(--ink);
+    }
+    .group-nav .nav-num {
+      color: var(--red);
+      font: italic 13.5px Georgia, serif;
+    }
+    .group-nav .nav-count {
+      font: 12px/1 ui-monospace, Consolas, monospace;
+      color: var(--muted);
+    }
+    .group-block { scroll-margin-top: 28px; }
+    .group-block + .group-block {
+      margin-top: 68px;
+      padding-top: 54px;
+      border-top: 1px solid #e3e2db;
+    }
+    .group-head { margin-bottom: 28px; }
+    .group-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .group-num {
+      color: var(--red);
+      font: italic 19px/1 Georgia, serif;
+    }
+    .group-title {
+      font-size: 23px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .group-title::after {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: #c5c8c4;
+    }
+    .group-count {
+      font: 13px/1 ui-monospace, Consolas, monospace;
+      color: var(--muted);
+    }
+    .group-sub {
+      margin-top: 6px;
+      font-size: 15px;
+      color: var(--muted);
     }
     .diagram {
       width: 180px;
       padding: 8px 16px;
-      margin: 0 0 24px -16px;
+      margin: 0 0 22px -16px;
       color: var(--blue);
       background: radial-gradient(#c4d1d9 .8px, transparent 1px) 0 0 / 12px 12px;
       stroke: currentColor;
@@ -214,13 +285,13 @@
       fill: var(--paper);
     }
     .projects article { display: flex; flex-direction: column; align-items: flex-start; }
-    .projects h2 { margin-bottom: 14px; font-size: 26px; }
+    .projects h3 { margin-bottom: 14px; font-size: 25px; }
     .projects p:first-of-type { color: var(--ink); font-weight: 500; }
-    .projects h2 a:hover { color: var(--blue); }
+    .projects h3 a:hover { color: var(--blue); }
     .projects .links { gap: 6px 18px; flex-wrap: wrap; margin-top: auto; padding-top: 20px; }
     .type { color: var(--muted); font: 13px/1.6 ui-monospace, Consolas, monospace; }
-    .education { display: grid; grid-template-columns: 36% 1fr; gap: 7%; align-items: center; margin-top: 40px; }
-    .education h2 { font-size: 28px; margin-bottom: 14px; }
+    .education { display: grid; grid-template-columns: 36% 1fr; gap: 7%; align-items: center; margin-top: 8px; }
+    .education h3 { font-size: 27px; margin-bottom: 14px; }
     .education .links { flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; }
     .tagline { text-wrap: balance; color: var(--blue); font-size: 17px; margin-bottom: 24px; }
 
@@ -245,6 +316,32 @@
     .choices { gap: 20px; }
     .help { color: var(--blue); }
     #reply { min-height: 2em; margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+    .bookshelf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px 40px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .bookshelf-intro { max-width: 38em; }
+    .bookshelf-intro .tagline { margin: 10px 0 12px; }
+    .bookshelf-links { flex-wrap: wrap; gap: 8px 20px; }
+    .bookshelf-frame {
+      border: 1px solid #e3e2db;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 1px 2px #4431170d, 0 16px 38px -24px #44311726;
+      overflow: hidden;
+    }
+    .bookshelf-frame iframe {
+      display: block;
+      width: 100%;
+      height: clamp(560px, 74vh, 760px);
+      border: 0;
+      background: var(--paper);
+    }
 
     @media (min-width: 951px) and (max-height: 810px) {
       header { padding-top: 32px; }
@@ -275,10 +372,15 @@
       .education .links { margin-top: 18px; }
       .tagline { margin-bottom: 16px; }
       .diagram { width: 150px; margin-bottom: 14px; }
-      .projects h2 { font-size: 23px; }
+      .projects h3 { font-size: 22px; }
       footer { margin-top: 54px; padding-bottom: 28px; gap: 14px; }
       .intro { font-size: 16px; }
-      .education h2 { font-size: 23px; }
+      .group-nav { margin: 18px 0 28px; }
+      .group-block + .group-block { margin-top: 52px; padding-top: 40px; }
+      .group-title { font-size: 20px; }
+      .education h3, .bookshelf-intro h3 { font-size: 23px; }
+      .bookshelf-frame { border-radius: 12px; }
+      .bookshelf-frame iframe { height: 620px; }
     }
     @media (max-width: 480px) {
       .page { padding: 0 18px; }
@@ -344,55 +446,51 @@
       <section data-route="work" hidden>
         <h1></h1>
         <p class="intro"></p>
-        <div class="projects">
-          <article>
-            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
-              <g transform="translate(3 1) rotate(-7 64 40)">
-                <path d="M7 11h75v48H7z" fill="#e5eef4"/>
-                <path d="M15 19h75v48H15zM23 27h75v48H23z"/>
-                <path d="M31 37h22m-22 8h37m-37 8h30m-30 8h16" />
-                <circle cx="94" cy="36" r="24" fill="#f9f7ef"/>
-                <path d="M111 53l20 20" stroke-width="5"/>
-                <path d="M82 35l9 10 16-19" stroke="#d44c39" stroke-width="3" fill="none"/>
-              </g>
-            </svg>
-          </article>
-          <article>
-            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
-              <path d="M19 45L74 74 130 44 75 15Z" fill="none" stroke-dasharray="3 4"/>
-              <path d="M19 45L75 15 130 44 75 74" fill="none" stroke="#d44c39" stroke-width="2.5"/>
-              <g id="node">
-                <path d="M6 40l13-7 13 7v14l-13 7-13-7z" fill="#e5eef4"/>
-                <path d="M6 40l13 7 13-7-13-7zM19 47v14"/>
-              </g>
-              <use href="#node" x="111"/><use href="#node" x="55" y="24"/>
-              <use href="#node" x="56" y="-29" style="color:var(--red)" stroke="#d44c39"/>
-              <path d="M62 11L75 4l13 7-13 7z" fill="#f8c3ac" stroke="#d44c39"/>
-            </svg>
-          </article>
-          <article>
-            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
-              <path d="M6 65Q23 34 55 43T110 19L139 9" stroke-dasharray="3 5" fill="none"/>
-              <circle cx="72" cy="43" r="38" fill="#e5eef4"/>
-              <circle cx="72" cy="43" r="32"/>
-              <path d="M72 15v5m0 46v5M44 43h5m46 0h5"/>
-              <path d="M54 62l10-27 17 16z" fill="#e5eef4"/>
-              <path d="M64 35l26-11-9 27z" fill="#f8c3ac" stroke="#d44c39"/>
-              <circle cx="72" cy="43" r="4"/>
-            </svg>
-          </article>
-          <article>
-            <svg class="diagram" viewBox="0 0 148 86" aria-hidden="true">
-              <path d="M10 16l64-8 64 8v62l-64-8-64 8z" fill="#e5eef4"/>
-              <path d="M14 10Q44 2 74 12Q104 2 134 10v61q-30-8-60 2-30-10-60-2zM74 12v61"/>
-              <path d="M25 22h32m-32 7h21m40-7h32m-32 7h22M25 57h36m25 0h36"/>
-              <path d="M29 57V46h10v11m7 0V37h10v20m35 0V39h10v18" fill="#e5eef4"/>
-              <path d="M108 57V46h10v11z" fill="#f8c3ac" stroke="#d44c39"/>
-            </svg>
-          </article>
-        </div>
+        <div class="group-nav" id="work-group-nav"></div>
+        <div id="work-groups"></div>
+
+        <template id="diagram-bank">
+          <svg class="diagram" data-diagram="plugin-buddy" viewBox="0 0 148 86" aria-hidden="true">
+            <g transform="translate(3 1) rotate(-7 64 40)">
+              <path d="M7 11h75v48H7z" fill="#e5eef4"/>
+              <path d="M15 19h75v48H15zM23 27h75v48H23z"/>
+              <path d="M31 37h22m-22 8h37m-37 8h30m-30 8h16" />
+              <circle cx="94" cy="36" r="24" fill="#f9f7ef"/>
+              <path d="M111 53l20 20" stroke-width="5"/>
+              <path d="M82 35l9 10 16-19" stroke="#d44c39" stroke-width="3" fill="none"/>
+            </g>
+          </svg>
+          <svg class="diagram" data-diagram="archexplorer" viewBox="0 0 148 86" aria-hidden="true">
+            <path d="M19 45L74 74 130 44 75 15Z" fill="none" stroke-dasharray="3 4"/>
+            <path d="M19 45L75 15 130 44 75 74" fill="none" stroke="#d44c39" stroke-width="2.5"/>
+            <g id="node">
+              <path d="M6 40l13-7 13 7v14l-13 7-13-7z" fill="#e5eef4"/>
+              <path d="M6 40l13 7 13-7-13-7zM19 47v14"/>
+            </g>
+            <use href="#node" x="111"/><use href="#node" x="55" y="24"/>
+            <use href="#node" x="56" y="-29" style="color:var(--red)" stroke="#d44c39"/>
+            <path d="M62 11L75 4l13 7-13 7z" fill="#f8c3ac" stroke="#d44c39"/>
+          </svg>
+          <svg class="diagram" data-diagram="skill-scout" viewBox="0 0 148 86" aria-hidden="true">
+            <path d="M6 65Q23 34 55 43T110 19L139 9" stroke-dasharray="3 5" fill="none"/>
+            <circle cx="72" cy="43" r="38" fill="#e5eef4"/>
+            <circle cx="72" cy="43" r="32"/>
+            <path d="M72 15v5m0 46v5M44 43h5m46 0h5"/>
+            <path d="M54 62l10-27 17 16z" fill="#e5eef4"/>
+            <path d="M64 35l26-11-9 27z" fill="#f8c3ac" stroke="#d44c39"/>
+            <circle cx="72" cy="43" r="4"/>
+          </svg>
+          <svg class="diagram" data-diagram="product-insight" viewBox="0 0 148 86" aria-hidden="true">
+            <path d="M10 16l64-8 64 8v62l-64-8-64 8z" fill="#e5eef4"/>
+            <path d="M14 10Q44 2 74 12Q104 2 134 10v61q-30-8-60 2-30-10-60-2zM74 12v61"/>
+            <path d="M25 22h32m-32 7h21m40-7h32m-32 7h22M25 57h36m25 0h36"/>
+            <path d="M29 57V46h10v11m7 0V37h10v20m35 0V39h10v18" fill="#e5eef4"/>
+            <path d="M108 57V46h10v11z" fill="#f8c3ac" stroke="#d44c39"/>
+          </svg>
+        </template>
+
         <template id="project">
-          <h2><a target="_blank" rel="noopener noreferrer"></a></h2>
+          <h3><a target="_blank" rel="noopener noreferrer"></a></h3>
           <p></p><p></p>
           <div class="links">
             <a class="repo-link" target="_blank" rel="noopener noreferrer"></a>
@@ -409,33 +507,64 @@
       <section data-route="education" hidden>
         <h1></h1>
         <p class="intro"></p>
-        <div class="education">
-          <div>
-            <h2></h2>
-            <p class="tagline"></p>
-            <p id="description"></p>
-            <p id="mechanism"></p>
-            <div class="links">
-              <a id="repo" target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-repo="goldfish-hide-and-seek"></a>
-              <a id="edu-star" class="star-btn" target="_blank" rel="noopener noreferrer" data-umami-event="star-click" data-umami-event-repo="goldfish-hide-and-seek">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
-                <span class="star-text"></span>
-                <span class="star-count"></span>
-              </a>
+        <div class="group-nav" id="edu-group-nav"></div>
+
+        <section class="group-block" id="edu-bookshelf" aria-labelledby="edu-bookshelf-title">
+          <div class="bookshelf-head">
+            <div class="bookshelf-intro">
+              <div class="group-title-row">
+                <span class="group-num">01</span>
+                <h2 class="group-title" id="edu-bookshelf-title"></h2>
+              </div>
+              <p class="tagline" id="edu-bookshelf-sub"></p>
+              <p id="shelf-desc"></p>
+            </div>
+            <div class="links bookshelf-links">
+              <a id="shelf-open" href="./bookshelf/" target="_blank" rel="noopener noreferrer" data-umami-event="bookshelf-open"></a>
+              <span class="type" id="shelf-meta"></span>
             </div>
           </div>
-          <div>
-            <button type="button" class="art" aria-describedby="reply"><img alt=""></button>
-            <div class="controls">
-              <div class="choices" role="group"></div>
-              <div class="choices help">
-                <button type="button" id="hint"></button>
-                <button type="button" id="answer"></button>
+          <div class="bookshelf-frame">
+            <iframe id="bookshelf-iframe" title="" loading="lazy"></iframe>
+          </div>
+        </section>
+
+        <section class="group-block" id="edu-inventions" aria-labelledby="edu-inventions-title">
+          <div class="group-head">
+            <div class="group-title-row">
+              <span class="group-num">02</span>
+              <h2 class="group-title" id="edu-inventions-title"></h2>
+            </div>
+            <p class="group-sub" id="edu-inventions-sub"></p>
+          </div>
+          <div class="education">
+            <div>
+              <h3></h3>
+              <p class="tagline"></p>
+              <p id="description"></p>
+              <p id="mechanism"></p>
+              <div class="links">
+                <a id="repo" target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-repo="goldfish-hide-and-seek"></a>
+                <a id="edu-star" class="star-btn" target="_blank" rel="noopener noreferrer" data-umami-event="star-click" data-umami-event-repo="goldfish-hide-and-seek">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                  <span class="star-text"></span>
+                  <span class="star-count"></span>
+                </a>
               </div>
             </div>
-            <p id="reply" role="status"></p>
+            <div>
+              <button type="button" class="art" aria-describedby="reply"><img alt=""></button>
+              <div class="controls">
+                <div class="choices" role="group"></div>
+                <div class="choices help">
+                  <button type="button" id="hint"></button>
+                  <button type="button" id="answer"></button>
+                </div>
+              </div>
+              <p id="reply" role="status"></p>
+            </div>
           </div>
-        </div>
+        </section>
       </section>
     </main>
 
@@ -458,11 +587,86 @@
   const $ = selector => document.querySelector(selector);
   let starMap = {};
 
-  // 初始化每个项目卡片 DOM 骨架（避免切换语言时重复追加节点）
-  const projectNodes = Array.from($(".projects").children);
-  projectNodes.forEach(article => {
-    article.append($("#project").content.cloneNode(true));
-  });
+  function pad2(n) { return String(n).padStart(2, "0"); }
+
+  function renderJumpNav(container, items) {
+    container.textContent = "";
+    items.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.innerHTML = `<span class="nav-num">${pad2(index + 1)}</span><span></span>` +
+        (item.count != null ? `<span class="nav-count">${item.count}</span>` : "");
+      btn.querySelector("span:nth-child(2)").textContent = item.label;
+      btn.onclick = () => {
+        const target = document.getElementById(item.id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      container.append(btn);
+    });
+  }
+
+  function renderWorkGroups(workPage, githubLabel, starLabel) {
+    const container = $("#work-groups");
+    container.textContent = "";
+    const bank = $("#diagram-bank").content;
+    const tpl = $("#project");
+
+    renderJumpNav(
+      $("#work-group-nav"),
+      workPage.groups.map(g => ({ id: g.id, label: g.title, count: g.projects.length }))
+    );
+
+    workPage.groups.forEach((group, gIdx) => {
+      const sec = document.createElement("section");
+      sec.className = "group-block";
+      sec.id = group.id;
+
+      const head = document.createElement("div");
+      head.className = "group-head";
+      head.innerHTML = `<div class="group-title-row"><span class="group-num">${pad2(gIdx + 1)}</span><h2 class="group-title"></h2><span class="group-count"></span></div><p class="group-sub"></p>`;
+      head.querySelector(".group-title").textContent = group.title;
+      head.querySelector(".group-count").textContent = lang === "en"
+        ? `${group.projects.length} item${group.projects.length === 1 ? "" : "s"}`
+        : `${group.projects.length} 项`;
+      head.querySelector(".group-sub").textContent = group.subtitle;
+      sec.append(head);
+
+      const grid = document.createElement("div");
+      grid.className = "projects";
+
+      group.projects.forEach(project => {
+        const article = document.createElement("article");
+        const svgSrc = bank.querySelector(`[data-diagram="${project.diagram}"]`);
+        if (svgSrc) article.append(svgSrc.cloneNode(true));
+        article.append(tpl.content.cloneNode(true));
+
+        const titleLink = article.querySelector("h3 a");
+        const repoLink = article.querySelector(".repo-link");
+        const starBtn = article.querySelector(".star-btn");
+        [titleLink, repoLink].forEach(a => {
+          a.href = project.repoUrl;
+          a.setAttribute("data-umami-event", "project-click");
+          a.setAttribute("data-umami-event-repo", project.repoSlug);
+        });
+        titleLink.textContent = project.name;
+        article.querySelector("p").textContent = project.summary;
+        article.querySelector("p + p").textContent = project.detail;
+        repoLink.textContent = githubLabel + " / " + project.repoSlug;
+        starBtn.href = project.repoUrl;
+        starBtn.dataset.repo = project.repoSlug;
+        starBtn.setAttribute("data-umami-event", "star-click");
+        starBtn.setAttribute("data-umami-event-repo", project.repoSlug);
+        starBtn.setAttribute("aria-label", `${starLabel} ${project.name} on GitHub`);
+        starBtn.querySelector(".star-text").textContent = starLabel;
+        article.querySelector(".type").textContent = project.type;
+
+        grid.append(article);
+      });
+
+      sec.append(grid);
+      container.append(sec);
+    });
+  }
 
   function detectLang() {
     const param = new URLSearchParams(location.search).get("lang");
@@ -501,6 +705,8 @@
   let foundByClick = false;
   let missedClick = false;
   let hasInitializedRoute = false;
+  let bookshelfLoaded = false;
+  let bookshelfCount = null;
 
   const art = $(".art");
   const scenes = $(".controls .choices");
@@ -643,32 +849,20 @@
     $(".print img").alt = home.coverPhoto.alt;
     $(".print figcaption").textContent = home.coverPhoto.caption;
 
-    pages.work.projects.forEach((project, index) => {
-      const article = projectNodes[index];
-      if (!article) return;
-      const titleLink = article.querySelector("h2 a");
-      const repoLink = article.querySelector(".repo-link");
-      const starBtn = article.querySelector(".star-btn");
-      [titleLink, repoLink].forEach(a => {
-        a.href = project.repoUrl;
-        a.setAttribute("data-umami-event", "project-click");
-        a.setAttribute("data-umami-event-repo", project.repoSlug);
-      });
-      titleLink.textContent = project.name;
-      article.querySelector("p").textContent = project.summary;
-      article.querySelector("p + p").textContent = project.detail;
-      repoLink.textContent = githubLabel + " / " + project.repoSlug;
-      starBtn.href = project.repoUrl;
-      starBtn.dataset.repo = project.repoSlug;
-      starBtn.setAttribute("data-umami-event", "star-click");
-      starBtn.setAttribute("data-umami-event-repo", project.repoSlug);
-      starBtn.setAttribute("aria-label", `${starLabel} ${project.name} on GitHub`);
-      starBtn.querySelector(".star-text").textContent = starLabel;
-      article.querySelector(".type").textContent = project.type;
-    });
+    renderWorkGroups(pages.work, githubLabel, starLabel);
 
-    $(".education h2").textContent = book.name;
-    $(".tagline").textContent = book.tagline;
+    const eduGroups = pages.education.groups;
+    $("#edu-bookshelf-title").textContent = eduGroups.bookshelf.title;
+    $("#edu-bookshelf-sub").textContent = eduGroups.bookshelf.subtitle;
+    $("#edu-inventions-title").textContent = eduGroups.inventions.title;
+    $("#edu-inventions-sub").textContent = eduGroups.inventions.subtitle;
+    renderJumpNav($("#edu-group-nav"), [
+      { id: eduGroups.bookshelf.id, label: eduGroups.bookshelf.title },
+      { id: eduGroups.inventions.id, label: eduGroups.inventions.title }
+    ]);
+
+    $(".education h3").textContent = book.name;
+    $(".education .tagline").textContent = book.tagline;
     $("#description").textContent = book.description;
     $("#mechanism").textContent = book.mechanism;
     $("#repo").textContent = githubLabel + " / " + book.repoSlug;
@@ -679,6 +873,21 @@
     eduStar.setAttribute("aria-label", `${starLabel} ${book.name} on GitHub`);
     eduStar.querySelector(".star-text").textContent = starLabel;
     updateStarCounts();
+
+    const shelf = pages.education.bookshelf;
+    $("#shelf-desc").textContent = shelf.description;
+    $("#shelf-open").textContent = shelf.openLabel;
+    $("#shelf-open").href = "./bookshelf/" + (lang === "en" ? "?lang=en" : "");
+    $("#shelf-meta").textContent = bookshelfCount != null
+      ? (lang === "en" ? `Read-only · ${bookshelfCount} books` : `公开只读 · ${bookshelfCount} 本`)
+      : shelf.meta;
+    const shelfFrame = $("#bookshelf-iframe");
+    shelfFrame.title = shelf.iframeTitle;
+    if (bookshelfLoaded && shelfFrame.contentWindow) {
+      try {
+        shelfFrame.contentWindow.postMessage({ type: "set-lang", lang }, "*");
+      } catch {}
+    }
 
     scenes.setAttribute("aria-label", game.scenes);
     scenes.textContent = "";
@@ -770,6 +979,11 @@
     document.title = route === "home" ? bundle.site.name : pages[route].title + " · " + bundle.site.name;
     window.scrollTo(0, 0);
 
+    if (route === "education" && !bookshelfLoaded) {
+      bookshelfLoaded = true;
+      $("#bookshelf-iframe").src = "./bookshelf/index.html?embed=1&lang=" + lang;
+    }
+
     if (hasInitializedRoute && changed) {
       trackRouteView(route, document.title);
       trackEvent("tab-view", { route, lang });
@@ -779,6 +993,14 @@
 
   renderLanguage();
   loadGitHubStars();
+  window.addEventListener("message", event => {
+    if (event.data && event.data.type === "bookshelf-count" && typeof event.data.count === "number") {
+      bookshelfCount = event.data.count;
+      $("#shelf-meta").textContent = lang === "en"
+        ? `Read-only · ${bookshelfCount} books`
+        : `公开只读 · ${bookshelfCount} 本`;
+    }
+  });
   window.addEventListener("hashchange", showPage);
   showPage();
 </script>

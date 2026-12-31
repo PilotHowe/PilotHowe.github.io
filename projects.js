@@ -33,44 +33,80 @@ window.SITE_CONTENT = {
     work: {
       title: "未来工作",
       intro: "从每天的工作里挑一个问题，用 AI 试出新的做法，也做些更顺手的工具。",
-      projects: [
+      groups: [
         {
-          name: "插件搭子",
-          summary: "帮你在 DeepSeek Harness 社区里挑插件。",
-          detail: "说说你想做什么，它会从一万多个插件中筛选候选方案，核查质量信息，再列出上手步骤。每一步都附有出处，方便你自己核对。",
-          type: "JavaScript",
-          repoSlug: "dsh-plugin-buddy",
-          repoUrl: "https://github.com/PilotHowe/dsh-plugin-buddy"
+          id: "work-opensource",
+          title: "开源探索",
+          subtitle: "不重复造轮子——先发现优质社区技能与插件，再拆透开源 AI 项目架构，决定直接复用还是借鉴二创。",
+          projects: [
+            {
+              diagram: "skill-scout",
+              name: "Skill Scout",
+              summary: "检索业界高 Star 开源 Skill，先做源码安全审阅，再判断「直接复用」还是「借鉴思路」。",
+              detail: "覆盖 GitHub 与主流技能生态目录，核验作者信誉与脚本风险（防榜单投毒），每条推荐均附可查证的原始源码链接，提炼可直接吸收的流程与防坑设计。",
+              type: "Agent Skill",
+              repoSlug: "skill-scout",
+              repoUrl: "https://github.com/PilotHowe/skill-scout"
+            },
+            {
+              diagram: "plugin-buddy",
+              name: "插件搭子",
+              summary: "不用逛插件市场、也不用记住名字，说出任务就从 1 万+ 社区插件里找到能复用的方案。",
+              detail: "按任务意图跨中英文检索 DeepSeek Harness 插件目录，核查维护活跃度、许可证与二创边界，并把晦涩的 README 整理成有据可查的 3 步上手卡与示例提示词。",
+              type: "Agent Skill",
+              repoSlug: "dsh-plugin-buddy",
+              repoUrl: "https://github.com/PilotHowe/dsh-plugin-buddy"
+            },
+            {
+              diagram: "archexplorer",
+              name: "ArchExplorer",
+              summary: "沿真实业务链路拆解开源 AI 项目，理清架构与核心特性，判断哪些设计值得借鉴。",
+              detail: "用「业务逻辑 × 源码落点」双层叙事剖析 Memory、Planning、RAG 与 Tool Use 等能力，区分可迁移原则与仓库特例，并建立持久化索引让后续追问无需重扫全仓。",
+              type: "Agent Skill",
+              repoSlug: "ArchExplorer",
+              repoUrl: "https://github.com/PilotHowe/ArchExplorer"
+            }
+          ]
         },
         {
-          name: "ArchExplorer",
-          summary: "沿着一次真实请求，读懂开源 AI 项目。",
-          detail: "这个架构分析技能会追踪智能体如何记忆、规划、调用工具，以及怎样用检索增强生成（RAG）补充信息。它会解释设计取舍，指出可复用的做法。",
-          type: "Agent Skill",
-          repoSlug: "ArchExplorer",
-          repoUrl: "https://github.com/PilotHowe/ArchExplorer"
-        },
-        {
-          name: "Skill Scout",
-          summary: "想给 AI 添一项本领，先看看别人怎么做。",
-          detail: "它会找出几款开源技能，读一读说明和脚本，标出哪些操作需要留心。你可以顺着源码链接，判断哪些适合直接用，哪些只借鉴其中几步。",
-          type: "Agent Skill",
-          repoSlug: "skill-scout",
-          repoUrl: "https://github.com/PilotHowe/skill-scout"
-        },
-        {
-          name: "Product Insight Research",
-          summary: "两款产品都说支持权限控制，差别在哪儿？",
-          detail: "从一个具体问题出发，对照官方文档、客户案例和用户反馈，拆解一款产品，或比较几款产品。哪些有据可查，哪些还得亲手试，报告里会分开写。",
-          type: "Agent Skill",
-          repoSlug: "product-insight-research",
-          repoUrl: "https://github.com/PilotHowe/product-insight-research"
+          id: "work-product",
+          title: "产品洞察",
+          subtitle: "穿透厂商营销话术，用一手官方证据与反向反馈，产出非技术读者也能一眼看懂的深度调研报告。",
+          projects: [
+            {
+              diagram: "product-insight",
+              name: "Product Insight Research",
+              summary: "单品深度拆解与多标杆横向对比，产出证据扎实、非技术读者也能一眼看懂的产品洞察报告。",
+              detail: "遵循「大纲先行 + 一手官方源与反向局限交叉取证」，严格区分事实、推断与假设，不搬运营销话术、不脑补未披露细节；配套高清官网原图，可联动交付 Markdown、PDF 与 PPT。",
+              type: "Agent Skill",
+              repoSlug: "product-insight-research",
+              repoUrl: "https://github.com/PilotHowe/product-insight-research"
+            }
+          ]
         }
       ]
     },
     education: {
       title: "未来教育",
       intro: "陪孩子把今天的一个「为什么」问到底，看看好奇心会带我们走多远。",
+      groups: {
+        bookshelf: {
+          id: "edu-bookshelf",
+          title: "鱼仔书房",
+          subtitle: "把家里的绘本搬上数字书架，留下共读的玩法与灵感。"
+        },
+        inventions: {
+          id: "edu-inventions",
+          title: "亲子小发明",
+          subtitle: "用 AI 和代码陪鱼仔一起玩、一起学的小作品，持续添新。"
+        }
+      },
+      bookshelf: {
+        description: "收录 28 本亲子共读绘本，按主题排成立体书架。点开任意封面可以查看简介与共读建议，也可以切到「今天读什么」随手挑一本。",
+        openLabel: "全屏逛书房 ↗",
+        meta: "公开只读 · 28 本",
+        iframeTitle: "鱼仔书房（公开只读展示）"
+      },
       featured: {
         name: "小金鱼躲猫猫",
         tagline: "把孩子今天去过的地方，变成今晚的找找书。",
@@ -145,44 +181,80 @@ window.SITE_CONTENT = {
     work: {
       title: "Future Work",
       intro: "Starting from everyday friction at work—testing new workflows with AI and building tools that feel natural in hand.",
-      projects: [
+      groups: [
         {
-          name: "Plugin Buddy",
-          summary: "Find the right plugin in the DeepSeek Harness community.",
-          detail: "Describe what you want to do. It narrows 10,000+ community plugins down to strong candidates, verifies quality signals, and turns READMEs into step-by-step onboarding guides with sources attached.",
-          type: "JavaScript",
-          repoSlug: "dsh-plugin-buddy",
-          repoUrl: "https://github.com/PilotHowe/dsh-plugin-buddy"
+          id: "work-opensource",
+          title: "Open-Source Discovery",
+          subtitle: "Don't reinvent the wheel—find vetted community skills and plugins, dissect open-source AI architectures, and decide what to reuse or adapt.",
+          projects: [
+            {
+              diagram: "skill-scout",
+              name: "Skill Scout",
+              summary: "Discover high-star open-source skills, audit their code for safety, and decide whether to reuse directly or borrow ideas.",
+              detail: "Searches GitHub and skill directories, flags suspicious scripts and leaderboard spoofing, attaches verified source links to every pick, and extracts reusable workflow patterns.",
+              type: "Agent Skill",
+              repoSlug: "skill-scout",
+              repoUrl: "https://github.com/PilotHowe/skill-scout"
+            },
+            {
+              diagram: "plugin-buddy",
+              name: "Plugin Buddy",
+              summary: "Skip browsing marketplaces—describe your task to find a reusable match across 10,000+ community plugins.",
+              detail: "Searches the DeepSeek Harness catalog across English and Chinese intents, checks maintenance health and licenses, and turns dense READMEs into evidence-backed 3-step setup cards.",
+              type: "Agent Skill",
+              repoSlug: "dsh-plugin-buddy",
+              repoUrl: "https://github.com/PilotHowe/dsh-plugin-buddy"
+            },
+            {
+              diagram: "archexplorer",
+              name: "ArchExplorer",
+              summary: "Dissect open-source AI projects along real request flows—clarifying architecture, key modules, and transferable design choices.",
+              detail: "Pairs business logic with exact code entry points across Memory, Planning, RAG, and Tool Use, and builds a persistent index so follow-up questions skip full-repo rescans.",
+              type: "Agent Skill",
+              repoSlug: "ArchExplorer",
+              repoUrl: "https://github.com/PilotHowe/ArchExplorer"
+            }
+          ]
         },
         {
-          name: "ArchExplorer",
-          summary: "Understand an open-source AI project by tracing one real request.",
-          detail: "An architecture analysis skill that follows how an agent handles memory, planning, tool use, and retrieval-augmented generation (RAG)—explaining design trade-offs and surfacing reusable patterns.",
-          type: "Agent Skill",
-          repoSlug: "ArchExplorer",
-          repoUrl: "https://github.com/PilotHowe/ArchExplorer"
-        },
-        {
-          name: "Skill Scout",
-          summary: "Before teaching an agent a new trick, see how others built it.",
-          detail: "Discovers high-star open-source skills, audits their instructions and scripts, and flags risky operations—so you can inspect the source and decide what to reuse directly or borrow as ideas.",
-          type: "Agent Skill",
-          repoSlug: "skill-scout",
-          repoUrl: "https://github.com/PilotHowe/skill-scout"
-        },
-        {
-          name: "Product Insight Research",
-          summary: "Two products both claim permission control—where do they actually differ?",
-          detail: "Starts from a concrete question and cross-checks official docs, customer cases, and user feedback to dissect one product or compare peers—clearly separating verified facts from open questions.",
-          type: "Agent Skill",
-          repoSlug: "product-insight-research",
-          repoUrl: "https://github.com/PilotHowe/product-insight-research"
+          id: "work-product",
+          title: "Product Insight",
+          subtitle: "Cut through vendor marketing with official documentation and contrarian feedback to produce clear, evidence-backed product reports.",
+          projects: [
+            {
+              diagram: "product-insight",
+              name: "Product Insight Research",
+              summary: "Deep single-product teardowns and multi-benchmark comparisons—executive-ready reports built on verifiable evidence.",
+              detail: "Confirms the outline first, cross-checks official docs against known limitations and user reviews, separates facts from inferences, and delivers Markdown, PDF, and PPT with official visuals.",
+              type: "Agent Skill",
+              repoSlug: "product-insight-research",
+              repoUrl: "https://github.com/PilotHowe/product-insight-research"
+            }
+          ]
         }
       ]
     },
     education: {
       title: "Future Education",
       intro: "Following one of a child's everyday 'whys' all the way through, and seeing how far curiosity takes us.",
+      groups: {
+        bookshelf: {
+          id: "edu-bookshelf",
+          title: "Yuzai's Bookshelf",
+          subtitle: "Our home picture books on a quiet digital shelf, paired with playful co-reading prompts."
+        },
+        inventions: {
+          id: "edu-inventions",
+          title: "Little Inventions",
+          subtitle: "Playful books and interactive creations made with AI and code to learn together—more to come."
+        }
+      },
+      bookshelf: {
+        description: "28 picture books arranged by theme on a 3D wooden shelf. Open any cover for a quick note and co-reading idea, or switch to “What to Read” for tonight’s pick.",
+        openLabel: "Open full bookshelf ↗",
+        meta: "Read-only · 28 books",
+        iframeTitle: "Yuzai's Bookshelf (read-only view)"
+      },
       featured: {
         name: "Goldfish Hide and Seek",
         tagline: "Turn the places your child visited today into tonight's seek-and-find book.",
