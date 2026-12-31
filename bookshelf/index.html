@@ -144,7 +144,8 @@ h1:after{content:"";display:inline-block;background:var(--red);width:.15em;heigh
 .rowhead strong:after{content:"";display:inline-block;vertical-align:middle;width:30px;height:1px;background:#c7c9c5;margin-left:14px}
 .scene,.rack,.volume{transform-style:preserve-3d}
 .scene{transform:rotateX(var(--x)) rotateY(var(--y));transition:transform .4s}
-.rack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:clamp(14px,2.2vw,30px);padding:26px 2.6% 0}
+.rack,.wood{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(14px,2.2vw,30px);padding-inline:2.6%}
+.rack{align-items:end;padding-top:26px}
 .volume{min-width:0;white-space:normal;padding:0;transform:translateZ(25px) rotateY(-6deg);transition:transform .25s;position:relative}
 .volume:before{content:'';position:absolute;left:100%;top:0;width:11px;height:100%;transform:rotateY(90deg);transform-origin:left;background:repeating-linear-gradient(90deg,#d6c9b4,#f3ecd9 2px);border-right:2px solid #ad9470}
 .volume:hover,.volume:focus-visible{transform:translate3d(0,-9px,44px) rotateY(-14deg);z-index:2}
@@ -153,6 +154,14 @@ h1:after{content:"";display:inline-block;background:var(--red);width:.15em;heigh
 .blank:before{content:"✦";font-size:16px;margin-bottom:6%;color:color-mix(in srgb,var(--c),#624626 22%)}
 .blank small{font:11.5px/1.45 sans-serif;margin-top:8%}
 .tag{position:absolute;bottom:100%;width:100%;left:0;font-size:11px;margin-bottom:4px}
+.guide-mark{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:6px;background:#ac402e;color:white;font:600 12px/21px sans-serif;white-space:nowrap;vertical-align:middle;margin-right:6px}
+.ribbon{display:grid;place-items:center;background:linear-gradient(#933f33,#b85a48 22%,#aa493b);color:white;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);width:25px;height:30px;padding:0 0 5px}
+.wood .ribbon{justify-self:center;margin-top:10px}
+.wood .ribbon:hover,.wood .ribbon:focus-visible{background:#863529}
+.shelf:has(.ribbon){margin-bottom:46px}
+.guide-key{display:flex;align-items:center;justify-content:flex-end;gap:7px;color:var(--muted);font-size:13px;margin-top:12px}
+.guide-key .ribbon{width:20px;height:24px;padding-bottom:4px}
+.guide-key + .shelf{margin-top:0}
 .wood{position:relative;transform:translateZ(11px);height:13px;border-radius:2px;background:repeating-linear-gradient(179deg,#8650230c 0 1px,transparent 2px 6px),linear-gradient(#eed7b9,#dfbf9d 84%,#bd9771);box-shadow:0 3px 4px #6843141f,0 16px 20px -7px #60432e40}
 .wood:before{content:"";position:absolute;bottom:100%;width:100%;left:0;height:15px;background:linear-gradient(#d7b690,#f6e4c9);clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)}
 
@@ -241,7 +250,7 @@ dialog:has(.bookdetail){width:min(94%,668px);padding:0}
 .embedded #content{padding-bottom:20px}
 
 @media(max-width:850px){
-  .rack{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rack,.wood{grid-template-columns:repeat(4,minmax(0,1fr))}
   header{flex-wrap:wrap}
   nav{gap:16px}
   #bar{flex-wrap:wrap;gap:10px}
@@ -265,7 +274,9 @@ dialog:has(.bookdetail){width:min(94%,668px);padding:0}
   .border{padding:6px 0}
 }
 @media(max-width:620px){
-  .rack{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-top:22px}
+  .rack,.wood{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:15px}
+  .rack{padding-top:22px}
+  .wood .ribbon{margin-top:8px}
   .rowhead strong{font-size:18px}
   .shelf{margin:22px 0 26px}
   .rowhead{margin-bottom:5px}
@@ -609,26 +620,36 @@ function picture(b){
     :'<span class="blank" style="'+theme(b)+'">'+esc(b.title)+'<small>'+esc(t().coverPending)+'</small></span>'
 }
 
+function guideMark(b){
+  return guides[b.id]?'<span class="guide-mark">'+glyph('read',14)+(lang==='zh'?'陪读卡':'Guide')+'</span>':''
+}
+
 function item(b){
   const m=details(b)
   const meta=[labelSection(section(b)),labelState(b.state),m.author,isEditMode?b.place:''].filter(Boolean).map(esc).join(' · ')
-  return '<button class="item" style="'+theme(b)+'" onclick="info('+b.id+')">'+pad(b.id)+'　'+esc(b.title)+(b.cn?' '+esc(b.cn):'')+'<small>'+meta+'</small></button>'
+  return '<button class="item" style="'+theme(b)+'" onclick="info('+b.id+')">'+guideMark(b)+pad(b.id)+'　'+esc(b.title)+(b.cn?' '+esc(b.cn):'')+'<small>'+meta+'</small></button>'
 }
 
-function shelf(a,g,k,hits){
+function shelf(a,g,k){
   const width=$('content').clientWidth||900
   const cap=innerWidth<=620?3:innerWidth<=850?4:6
   let out=''
-  a=a.filter(b=>hits.includes(b))
   for(let i=0;i<a.length;i+=cap){
     const chunk=a.slice(i,i+cap)
     out+='<section class="shelf">'+(i?'':'<div class="rowhead"><span class="badge">'+pad(k+1)+'</span><strong>'+esc(labelSection(g))+'</strong><small>'+esc(t().countUnit(a.length))+'</small></div>')
     out+='<div class="scene" style="--y:'+(width<760?angle/2:angle)+'deg;--x:'+(angle?-6:0)+'deg"><div class="rack">'
     for(const b of chunk){
       const m=details(b)
-      out+='<button class="volume" aria-label="'+esc(b.title)+'" title="'+esc(b.title)+(b.cn?' · '+esc(b.cn):'')+'" onclick="info('+b.id+')">'+(!b.photo&&m.label?.endsWith('参考')&&lang==='zh'?'<span class="tag">'+esc(m.label)+'</span>':'')+picture(b)+'</button>'
+      const label=esc(b.title)+(b.cn?' · '+esc(b.cn):'')+(guides[b.id]?' · '+t().guideTab:'')
+      out+='<button class="volume" aria-label="'+label+'" title="'+label+'" onclick="info('+b.id+')">'+(!b.photo&&m.label?.endsWith('参考')&&lang==='zh'?'<span class="tag">'+esc(m.label)+'</span>':'')+picture(b)+'</button>'
     }
-    out+='</div><div class="wood"></div></div></section>'
+    out+='</div><div class="wood">'
+    chunk.forEach((b,col)=>{
+      if(!guides[b.id])return
+      const label=t().guideTab+' · '+esc(lang==='zh'&&b.cn?b.cn:b.title)
+      out+='<button class="ribbon" style="grid-column:'+(col+1)+'" aria-label="'+label+'" title="'+label+'" onclick="info('+b.id+');bookTab(1)">'+glyph('read',16)+'</button>'
+    })
+    out+='</div></div></section>'
   }
   return out
 }
@@ -702,6 +723,7 @@ function render(){
   const s=norm($('q').value)
   const groups=[...new Set([...sections,...a.map(section)])].filter(g=>a.some(b=>section(b)===g))
   const hits=a.filter(b=>matches(b,s)&&(!group||section(b)===group)&&(!statusFilter||b.state===statusFilter))
+  if(activeTab==='shelf')hits.sort((a,b)=>Number(!!guides[b.id])-Number(!!guides[a.id]))
 
   $('nav').innerHTML=tabs.map(k=>`<button type="button" class="${activeTab===k?'on':''}" onclick="go('${k}')">${esc(tr.tabs[k])}</button>`).join('')
   $('title').textContent=tr.tabs[activeTab]
@@ -748,7 +770,8 @@ function render(){
   }else if(mode){
     out+='<div class="list">'+groups.flatMap(g=>hits.filter(b=>section(b)===g)).map(item).join('')+'</div>'
   }else{
-    groups.forEach((g,i)=>out+=shelf(a.filter(b=>section(b)===g),g,i,hits))
+    if(hits.some(b=>guides[b.id]))out+='<div class="guide-key"><span class="ribbon">'+glyph('read',13)+'</span>'+(lang==='zh'?'含陪读指导 · 点击书签查看':'Reading guide · Select a bookmark')+'</div>'
+    groups.forEach((g,i)=>out+=shelf(hits.filter(b=>section(b)===g),g,i))
   }
   $('content').innerHTML=out
   if(isEmbedded&&window.parent){
@@ -758,7 +781,7 @@ function render(){
 
 function suggest(b,tag){
   const tr=t()
-  return '<div class="card"><small>'+esc(tag)+' · '+esc(labelState(b.state))+'</small><h3>'+icon(b)+' '+esc(b.title)+(b.cn?' · '+esc(b.cn):'')+'</h3><p>'+esc(b.play)+'</p>'
+  return '<div class="card"><small>'+esc(tag)+' · '+esc(labelState(b.state))+'</small><h3>'+guideMark(b)+icon(b)+' '+esc(b.title)+(b.cn?' · '+esc(b.cn):'')+'</h3><p>'+esc(b.play)+'</p>'
     +'<button type="button" onclick="info('+b.id+')">'+esc(tr.viewBook)+'</button>'
     +(isEditMode?'<button type="button" onclick="record('+b.id+')">'+esc(tr.logRead)+'</button>':'')
     +'</div>'
