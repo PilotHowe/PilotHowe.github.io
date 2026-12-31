@@ -157,6 +157,44 @@
     .links { gap: 28px; font-size: 15px; color: var(--blue); }
     .links a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #a5bdcb; }
     .links a:hover, nav a:hover, button:hover { color: #b44231; }
+    .links a.star-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px;
+      border: 1px solid #d9dbd6;
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .18s, border-color .18s, background-color .18s;
+    }
+    .links a.star-btn svg {
+      width: 13.5px;
+      height: 13.5px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linejoin: round;
+      transition: fill .18s, stroke .18s;
+    }
+    .links a.star-btn:hover {
+      color: #b5651d;
+      border-color: #e3c28d;
+      background: #fdf8ee;
+    }
+    .links a.star-btn:hover svg {
+      fill: #e09f3e;
+      stroke: #c47d1e;
+    }
+    .star-count {
+      font: 12px/1 ui-monospace, Consolas, monospace;
+      color: var(--ink);
+      padding-left: 4px;
+      border-left: 1px solid #e1e3de;
+    }
+    .star-count:empty { display: none; }
     .projects {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -357,7 +395,12 @@
           <h2><a target="_blank" rel="noopener noreferrer"></a></h2>
           <p></p><p></p>
           <div class="links">
-            <a target="_blank" rel="noopener noreferrer"></a>
+            <a class="repo-link" target="_blank" rel="noopener noreferrer"></a>
+            <a class="star-btn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+              <span class="star-text"></span>
+              <span class="star-count"></span>
+            </a>
             <span class="type"></span>
           </div>
         </template>
@@ -374,7 +417,11 @@
             <p id="mechanism"></p>
             <div class="links">
               <a id="repo" target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-repo="goldfish-hide-and-seek"></a>
-              <a id="download" data-umami-event="skill-download" data-umami-event-repo="goldfish-hide-and-seek"></a>
+              <a id="edu-star" class="star-btn" target="_blank" rel="noopener noreferrer" data-umami-event="star-click" data-umami-event-repo="goldfish-hide-and-seek">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
+                <span class="star-text"></span>
+                <span class="star-count"></span>
+              </a>
             </div>
           </div>
           <div>
@@ -407,7 +454,9 @@
 <script>
   const CONTENT = window.SITE_CONTENT;
   const LANG_KEY = "pilothowe_lang";
+  const STAR_CACHE_KEY = "pilothowe_gh_stars_v1";
   const $ = selector => document.querySelector(selector);
+  let starMap = {};
 
   // 初始化每个项目卡片 DOM 骨架（避免切换语言时重复追加节点）
   const projectNodes = Array.from($(".projects").children);
@@ -516,9 +565,47 @@
     }
   }
 
+  function updateStarCounts() {
+    document.querySelectorAll(".star-btn[data-repo]").forEach(btn => {
+      const slug = btn.dataset.repo;
+      const count = starMap[slug];
+      const countEl = btn.querySelector(".star-count");
+      if (countEl) countEl.textContent = typeof count === "number" && count > 0 ? String(count) : "";
+    });
+  }
+
+  function loadGitHubStars() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.ts < 600000 && cached.data) {
+        starMap = cached.data;
+        updateStarCounts();
+        return;
+      }
+    } catch {}
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    fetch("https://api.github.com/users/PilotHowe/repos?per_page=100", {
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(list => {
+        if (!Array.isArray(list)) return;
+        const next = {};
+        for (const repo of list) {
+          if (repo && repo.name) next[repo.name] = repo.stargazers_count || 0;
+        }
+        starMap = next;
+        updateStarCounts();
+        try {
+          sessionStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: next }));
+        } catch {}
+      })
+      .catch(() => {});
+  }
+
   function renderLanguage() {
     const { bundle, pages } = getPages();
-    const { name: author, description, navLabel, githubLabel, githubUrl, home } = bundle.site;
+    const { name: author, description, navLabel, githubLabel, starLabel, githubUrl, home } = bundle.site;
     const { book, game } = getEducationData();
 
     document.documentElement.lang = bundle.langAttr;
@@ -559,15 +646,24 @@
     pages.work.projects.forEach((project, index) => {
       const article = projectNodes[index];
       if (!article) return;
-      article.querySelectorAll("a").forEach(a => {
+      const titleLink = article.querySelector("h2 a");
+      const repoLink = article.querySelector(".repo-link");
+      const starBtn = article.querySelector(".star-btn");
+      [titleLink, repoLink].forEach(a => {
         a.href = project.repoUrl;
         a.setAttribute("data-umami-event", "project-click");
         a.setAttribute("data-umami-event-repo", project.repoSlug);
       });
-      article.querySelector("h2 a").textContent = project.name;
+      titleLink.textContent = project.name;
       article.querySelector("p").textContent = project.summary;
       article.querySelector("p + p").textContent = project.detail;
-      article.querySelector(".links a").textContent = githubLabel + " / " + project.repoSlug;
+      repoLink.textContent = githubLabel + " / " + project.repoSlug;
+      starBtn.href = project.repoUrl;
+      starBtn.dataset.repo = project.repoSlug;
+      starBtn.setAttribute("data-umami-event", "star-click");
+      starBtn.setAttribute("data-umami-event-repo", project.repoSlug);
+      starBtn.setAttribute("aria-label", `${starLabel} ${project.name} on GitHub`);
+      starBtn.querySelector(".star-text").textContent = starLabel;
       article.querySelector(".type").textContent = project.type;
     });
 
@@ -576,9 +672,13 @@
     $("#description").textContent = book.description;
     $("#mechanism").textContent = book.mechanism;
     $("#repo").textContent = githubLabel + " / " + book.repoSlug;
-    $("#download").textContent = book.downloadLabel;
     $("#repo").href = book.repoUrl;
-    $("#download").href = book.downloadUrl;
+    const eduStar = $("#edu-star");
+    eduStar.href = book.repoUrl;
+    eduStar.dataset.repo = book.repoSlug;
+    eduStar.setAttribute("aria-label", `${starLabel} ${book.name} on GitHub`);
+    eduStar.querySelector(".star-text").textContent = starLabel;
+    updateStarCounts();
 
     scenes.setAttribute("aria-label", game.scenes);
     scenes.textContent = "";
@@ -678,6 +778,7 @@
   }
 
   renderLanguage();
+  loadGitHubStars();
   window.addEventListener("hashchange", showPage);
   showPage();
 </script>

@@ -20,8 +20,12 @@
 
 - 哈希页签切换自动上报虚拟页面浏览（`/#home`、`/#work`、`/#education`）及 `tab-view` 事件；
 - `lang-switch`：中英文切换记录；
-- `outbound-github` / `project-click` / `skill-download`：外链与 ZIP 下载点击；
+- `outbound-github` / `project-click` / `star-click`：外链与小星星按钮点击；
 - `goldfish-scene` / `goldfish-hint` / `goldfish-answer` / `goldfish-found`：未来教育页签找鱼互动。
+
+## GitHub Star 显示
+
+每个项目旁的小星星按钮会在页面加载时通过 GitHub 公开只读接口（单次请求并缓存 10 分钟）同步真实 Star 数（大于 0 时展示数字），点击后跳转至对应 GitHub 仓库页供访客点亮 Star。
 
 ## 更换封面
 

@@ -9,6 +9,7 @@ window.SITE_CONTENT = {
       description: "Howe 关于未来的思考与探索。用 AI 试验新的工作方式，陪孩子一起长大。",
       navLabel: "主导航",
       githubLabel: "GitHub",
+      starLabel: "点亮 Star",
       githubUrl: "https://github.com/PilotHowe",
       home: {
         title: "首页",
@@ -77,8 +78,6 @@ window.SITE_CONTENT = {
         mechanism: "AI 画出场景，Python 脚本用 Pillow 把同一条粉色小金鱼放进去。想藏得更难一点，可以反复调整它的大小、角度和位置，不用重画整张图。",
         repoSlug: "goldfish-hide-and-seek",
         repoUrl: "https://github.com/PilotHowe/goldfish-hide-and-seek",
-        downloadUrl: "https://github.com/PilotHowe/goldfish-hide-and-seek/archive/refs/heads/main.zip",
-        downloadLabel: "下载 ZIP",
         game: {
           scenes: "选择场景",
           prompt: "点一点画里的小金鱼。",
@@ -122,6 +121,7 @@ window.SITE_CONTENT = {
       description: "Howe's thoughts and experiments on the future — rethinking how we work with AI, and how we learn and grow alongside our children.",
       navLabel: "Primary navigation",
       githubLabel: "GitHub",
+      starLabel: "Star",
       githubUrl: "https://github.com/PilotHowe",
       home: {
         title: "Home",
@@ -190,8 +190,6 @@ window.SITE_CONTENT = {
         mechanism: "AI illustrates the scene, and a Python script with Pillow places the exact same pink goldfish cutout inside—so you can tweak its size, angle, and hiding spot without redrawing the whole page.",
         repoSlug: "goldfish-hide-and-seek",
         repoUrl: "https://github.com/PilotHowe/goldfish-hide-and-seek",
-        downloadUrl: "https://github.com/PilotHowe/goldfish-hide-and-seek/archive/refs/heads/main.zip",
-        downloadLabel: "Download ZIP",
         game: {
           scenes: "Choose a scene",
           prompt: "Click or tap the goldfish hiding in the picture.",
