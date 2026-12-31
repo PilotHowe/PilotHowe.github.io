@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="">
-  <title></title>
+  <title>Howe</title>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="d47c330f-7774-4469-a7a8-dd7b01a174b7"></script>
   <style>
     @font-face {
       font-family: "Noto Serif SC";
@@ -32,6 +33,7 @@
         "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    html[lang="en"] body { line-height: 1.78; }
     a { color: inherit; text-decoration: none; }
     button {
       font: inherit;
@@ -41,7 +43,7 @@
       color: inherit;
       cursor: pointer;
     }
-    a, button { transition: color .18s; }
+    a, button { transition: color .18s, border-color .18s; }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
     ::selection { background: #dceaf4; }
     svg { display: block; }
@@ -52,10 +54,10 @@
       display: flex;
       align-items: center;
     }
-    header { padding-top: 42px; justify-content: space-between; }
-    .signature { color: var(--ink); }
+    header { padding-top: 42px; justify-content: space-between; gap: 16px; }
+    .signature { color: var(--ink); flex-shrink: 0; }
     .signature svg { width: 92px; }
-    nav { gap: clamp(22px, 3vw, 38px); font-size: 15px; color: #535d65; }
+    nav { gap: clamp(18px, 2.8vw, 34px); font-size: 15px; color: #535d65; }
     nav a, .choices button { position: relative; padding: 7px 0; white-space: nowrap; }
     nav a[aria-current], .choices [aria-pressed="true"] { color: var(--ink); font-weight: 600; }
     nav a[aria-current]::after, .choices [aria-pressed="true"]::after {
@@ -69,6 +71,20 @@
     }
     .github { gap: 7px; font-family: "Segoe UI", Arial, sans-serif; }
     .github svg { width: 17px; height: 17px; }
+    .lang-toggle {
+      padding: 3px 9px;
+      border: 1px solid #d7dad6;
+      border-radius: 999px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .lang-toggle:hover {
+      color: var(--ink);
+      border-color: #9ba5ab;
+    }
     main { margin-top: clamp(68px, 7.5vw, 104px); }
     h1, h2 { font: 600 38px/1.45 var(--serif); color: var(--ink); }
     h2 { font-size: 22px; }
@@ -81,11 +97,13 @@
       align-items: center;
     }
     .letter { max-width: 28em; font-size: 17px; letter-spacing: .018em; }
+    html[lang="en"] .letter { max-width: 32em; letter-spacing: 0; font-size: 16.5px; }
     .letter h1 {
       font-size: clamp(36px, 4.1vw, 49px);
       margin-bottom: 30px;
       letter-spacing: -.035em;
     }
+    html[lang="en"] .letter h1 { letter-spacing: -.02em; }
     .name { font: italic 1.19em/1 Georgia, "Times New Roman", serif; letter-spacing: -.055em; }
     .name::after {
       content: "";
@@ -176,7 +194,7 @@
       transition: opacity .2s;
     }
     .art.found::after { opacity: 1; }
-    .controls { justify-content: space-between; margin-top: 12px; font-size: 15px; }
+    .controls { justify-content: space-between; margin-top: 12px; font-size: 15px; gap: 12px; flex-wrap: wrap; }
     .choices { gap: 20px; }
     .help { color: var(--blue); }
     #reply { min-height: 2em; margin-top: 6px; font-size: 14px; color: var(--muted); }
@@ -198,12 +216,12 @@
     }
     @media (max-width: 740px) {
       .page { max-width: 580px; padding: 0 24px; }
-      header { padding-top: 24px; }
+      header { padding-top: 24px; flex-wrap: wrap; row-gap: 10px; }
       .signature svg { width: 70px; }
-      nav { gap: 18px; font-size: 14px; }
+      nav { gap: 14px; font-size: 14px; flex-wrap: wrap; justify-content: flex-end; }
       main { margin-top: 54px; }
       .home, .projects, .education { grid-template-columns: 1fr; gap: 46px; }
-      .letter { max-width: none; }
+      .letter, html[lang="en"] .letter { max-width: none; }
       .print { width: 88%; max-width: 360px; margin: 0 auto; padding: 8px; }
       .note h2 { font-size: 20px; margin-bottom: 12px; }
       .education { gap: 28px; }
@@ -216,16 +234,17 @@
       .education h2 { font-size: 23px; }
     }
     @media (max-width: 480px) {
-      .page { padding: 0 21px; }
+      .page { padding: 0 18px; }
       .signature svg { width: 60px; }
-      nav { gap: 14px; font-size: 13px; }
+      nav { width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
       .github svg { display: none; }
+      .lang-toggle { padding: 2px 7px; font-size: 11.5px; }
       .choices { gap: 16px; }
       .controls { font-size: 14px; }
     }
     @media (max-width: 365px) {
       .page { padding: 0 16px; }
-      nav { gap: 10px; }
+      nav { gap: 9px; }
       .signature svg { width: 46px; }
       .letter h1 { font-size: 32px; }
     }
@@ -253,12 +272,13 @@
         <a href="#home"></a>
         <a href="#work"></a>
         <a href="#education"></a>
-        <a class="github" target="_blank" rel="noopener noreferrer">
+        <a class="github" target="_blank" rel="noopener noreferrer" data-umami-event="outbound-github">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.95.1-.74.4-1.25.73-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.25.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04a4.44 4.44 0 0 1 1.19 3.09c0 4.43-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.13v3.15c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .8Z"/>
           </svg>
           <span></span>
         </a>
+        <button type="button" class="lang-toggle" id="lang-toggle"></button>
       </nav>
     </header>
     <main>
@@ -266,7 +286,7 @@
         <div class="letter">
           <h1><span id="greeting"></span> <span class="name"></span></h1>
           <div id="bio"></div>
-          <div class="note"><h2></h2></div>
+          <div class="note"><h2></h2><div id="thoughts"></div></div>
         </div>
         <figure class="print">
           <img alt="">
@@ -344,8 +364,8 @@
             <p id="description"></p>
             <p id="mechanism"></p>
             <div class="links">
-              <a id="repo" target="_blank" rel="noopener noreferrer"></a>
-              <a id="download"></a>
+              <a id="repo" target="_blank" rel="noopener noreferrer" data-umami-event="project-click" data-umami-event-repo="goldfish-hide-and-seek"></a>
+              <a id="download" data-umami-event="skill-download" data-umami-event-repo="goldfish-hide-and-seek"></a>
             </div>
           </div>
           <div>
@@ -376,113 +396,257 @@
 </div>
 <script src="./projects.js"></script>
 <script>
-  const { name: author, description, navLabel, githubLabel, githubUrl, home } = window.SITE_CONFIG;
-  const pages = { home, work: window.WORK_SECTION, education: window.EDUCATION_SECTION };
-  const { featured: book } = pages.education;
-  const { game } = book;
+  const CONTENT = window.SITE_CONTENT;
+  const LANG_KEY = "pilothowe_lang";
   const $ = selector => document.querySelector(selector);
 
-  $('meta[name="description"]').content = description;
-  $(".signature").setAttribute("aria-label", author + " " + home.title);
-  $("nav").setAttribute("aria-label", navLabel);
-  for (const [route, page] of Object.entries(pages)) {
-    $(`nav a[href="#${route}"]`).textContent = page.title;
-    if (route !== "home") {
-      const section = $(`section[data-route="${route}"]`);
-      section.querySelector("h1").textContent = page.title;
-      section.querySelector(".intro").textContent = page.intro;
-    }
+  // 初始化每个项目卡片 DOM 骨架（避免切换语言时重复追加节点）
+  const projectNodes = Array.from($(".projects").children);
+  projectNodes.forEach(article => {
+    article.append($("#project").content.cloneNode(true));
+  });
+
+  function detectLang() {
+    const param = new URLSearchParams(location.search).get("lang");
+    if (param === "en" || param === "zh") return param;
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch {}
+    return "zh";
   }
-  $(".github span").textContent = githubLabel;
-  $(".github").href = githubUrl;
-  $("#credit").textContent = "© " + new Date().getFullYear() + " " + author;
-  $("#greeting").textContent = home.greeting;
-  $(".name").textContent = author;
-  $(".note h2").textContent = home.thoughtTitle;
-  function addParagraphs(container, lines) {
+
+  function trackEvent(name, data) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(name, data);
+      }
+    } catch {}
+  }
+
+  function trackRouteView(route, title) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(props => ({
+          ...props,
+          url: "/#" + route + (lang === "en" ? "?lang=en" : ""),
+          title
+        }));
+      }
+    } catch {}
+  }
+
+  let lang = detectLang();
+  let currentRoute = "home";
+  let plateIndex = 0;
+  let mode = "";
+  let foundByClick = false;
+  let missedClick = false;
+  let hasInitializedRoute = false;
+
+  const art = $(".art");
+  const scenes = $(".controls .choices");
+
+  function setParagraphs(container, lines) {
+    container.textContent = "";
     for (const line of lines) {
       const p = document.createElement("p");
       p.textContent = line;
       container.append(p);
     }
   }
-  addParagraphs($("#bio"), home.bio);
-  addParagraphs($(".note"), home.thoughts);
-  $(".print img").src = home.coverPhoto.src;
-  $(".print img").alt = home.coverPhoto.alt;
-  $(".print figcaption").textContent = home.coverPhoto.caption;
 
-  pages.work.projects.forEach((project, index) => {
-    const article = $(".projects").children[index];
-    article.append($("#project").content.cloneNode(true));
-    article.querySelectorAll("a").forEach(a => a.href = project.repoUrl);
-    article.querySelector("h2 a").textContent = project.name;
-    article.querySelector("p").textContent = project.summary;
-    article.querySelector("p + p").textContent = project.detail;
-    article.querySelector(".links a").textContent = githubLabel + " / " + project.repoSlug;
-    article.querySelector(".type").textContent = project.type;
-  });
+  function getPages() {
+    const bundle = CONTENT[lang];
+    return {
+      bundle,
+      pages: { home: bundle.site.home, work: bundle.work, education: bundle.education }
+    };
+  }
 
-  $(".education h2").textContent = book.name;
-  $(".tagline").textContent = book.tagline;
-  $("#description").textContent = book.description;
-  $("#mechanism").textContent = book.mechanism;
-  $("#repo").textContent = githubLabel + " / " + book.repoSlug;
-  $("#download").textContent = book.downloadLabel;
-  $("#repo").href = book.repoUrl;
-  $("#download").href = book.downloadUrl;
-
-  const art = $(".art");
-  const scenes = $(".controls .choices");
-  scenes.setAttribute("aria-label", game.scenes);
-  let plate;
-  let mode;
-  function respond(next) {
-    mode = next;
+  function renderGameReply() {
+    const { book, game } = getEducationData();
+    const plate = book.plates[plateIndex];
     art.classList.toggle("found", mode === "answer");
-    $("#reply").textContent = plate[mode] || game.prompt;
+    if (mode === "answer") {
+      $("#reply").textContent = (foundByClick ? game.found : "") + plate.answer;
+    } else if (mode === "hint") {
+      $("#reply").textContent = plate.hint;
+    } else if (missedClick) {
+      $("#reply").textContent = game.miss;
+    } else {
+      $("#reply").textContent = game.prompt;
+    }
     $("#answer").textContent = mode === "answer" ? game.hideAnswer : game.answer;
     $("#hint").textContent = mode === "hint" ? game.hideHint : game.hint;
   }
-  function choose(scene) {
-    plate = scene;
+
+  function getEducationData() {
+    const book = CONTENT[lang].education.featured;
+    return { book, game: book.game };
+  }
+
+  function choose(index, shouldTrack) {
+    plateIndex = index;
+    mode = "";
+    foundByClick = false;
+    missedClick = false;
+    const { book, game } = getEducationData();
+    const scene = book.plates[plateIndex];
     $(".art img").src = scene.image;
     $(".art img").alt = scene.alt;
     art.setAttribute("aria-label", scene.alt + " " + game.keyboard);
     art.style.setProperty("--x", scene.x + "%");
     art.style.setProperty("--y", scene.y + "%");
     Array.from(scenes.children).forEach((button, i) => {
-      button.setAttribute("aria-pressed", book.plates[i] === scene);
+      button.setAttribute("aria-pressed", i === plateIndex);
     });
-    respond("");
+    renderGameReply();
+    if (shouldTrack) {
+      trackEvent("goldfish-scene", { scene: scene.label, lang });
+    }
   }
-  for (const scene of book.plates) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = scene.label;
-    button.onclick = () => choose(scene);
-    scenes.append(button);
+
+  function renderLanguage() {
+    const { bundle, pages } = getPages();
+    const { name: author, description, navLabel, githubLabel, githubUrl, home } = bundle.site;
+    const { book, game } = getEducationData();
+
+    document.documentElement.lang = bundle.langAttr;
+    $('meta[name="description"]').content = description;
+    $(".signature").setAttribute("aria-label", author + " " + home.title);
+    $("nav").setAttribute("aria-label", navLabel);
+
+    for (const [route, page] of Object.entries(pages)) {
+      $(`nav a[href="#${route}"]`).textContent = page.title;
+      if (route !== "home") {
+        const section = $(`section[data-route="${route}"]`);
+        section.querySelector("h1").textContent = page.title;
+        section.querySelector(".intro").textContent = page.intro;
+      }
+    }
+
+    $(".github span").textContent = githubLabel;
+    $(".github").href = githubUrl;
+
+    const toggle = $("#lang-toggle");
+    toggle.textContent = bundle.switchLabel;
+    toggle.setAttribute("aria-label", bundle.switchAria);
+
+    $("#credit").textContent = "© " + new Date().getFullYear() + " " + author;
+    $("#greeting").textContent = home.greeting;
+    $(".name").textContent = author;
+    $(".note h2").textContent = home.thoughtTitle;
+    setParagraphs($("#bio"), home.bio);
+    setParagraphs($("#thoughts"), home.thoughts);
+
+    $(".print img").src = home.coverPhoto.src;
+    $(".print img").alt = home.coverPhoto.alt;
+    $(".print figcaption").textContent = home.coverPhoto.caption;
+
+    pages.work.projects.forEach((project, index) => {
+      const article = projectNodes[index];
+      if (!article) return;
+      article.querySelectorAll("a").forEach(a => {
+        a.href = project.repoUrl;
+        a.setAttribute("data-umami-event", "project-click");
+        a.setAttribute("data-umami-event-repo", project.repoSlug);
+      });
+      article.querySelector("h2 a").textContent = project.name;
+      article.querySelector("p").textContent = project.summary;
+      article.querySelector("p + p").textContent = project.detail;
+      article.querySelector(".links a").textContent = githubLabel + " / " + project.repoSlug;
+      article.querySelector(".type").textContent = project.type;
+    });
+
+    $(".education h2").textContent = book.name;
+    $(".tagline").textContent = book.tagline;
+    $("#description").textContent = book.description;
+    $("#mechanism").textContent = book.mechanism;
+    $("#repo").textContent = githubLabel + " / " + book.repoSlug;
+    $("#download").textContent = book.downloadLabel;
+    $("#repo").href = book.repoUrl;
+    $("#download").href = book.downloadUrl;
+
+    scenes.setAttribute("aria-label", game.scenes);
+    scenes.textContent = "";
+    book.plates.forEach((scene, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = scene.label;
+      button.setAttribute("aria-pressed", i === plateIndex);
+      button.onclick = () => choose(i, true);
+      scenes.append(button);
+    });
+
+    const activeScene = book.plates[plateIndex];
+    $(".art img").src = activeScene.image;
+    $(".art img").alt = activeScene.alt;
+    art.setAttribute("aria-label", activeScene.alt + " " + game.keyboard);
+    art.style.setProperty("--x", activeScene.x + "%");
+    art.style.setProperty("--y", activeScene.y + "%");
+    renderGameReply();
+
+    document.title = currentRoute === "home" ? author : pages[currentRoute].title + " · " + author;
   }
-  $("#hint").onclick = () => respond(mode === "hint" ? "" : "hint");
-  $("#answer").onclick = () => respond(mode === "answer" ? "" : "answer");
+
+  $("#hint").onclick = () => {
+    foundByClick = false;
+    missedClick = false;
+    mode = mode === "hint" ? "" : "hint";
+    renderGameReply();
+    if (mode === "hint") {
+      trackEvent("goldfish-hint", { scene: getEducationData().book.plates[plateIndex].label, lang });
+    }
+  };
+
+  $("#answer").onclick = () => {
+    foundByClick = false;
+    missedClick = false;
+    mode = mode === "answer" ? "" : "answer";
+    renderGameReply();
+    if (mode === "answer") {
+      trackEvent("goldfish-answer", { scene: getEducationData().book.plates[plateIndex].label, lang });
+    }
+  };
+
   art.onclick = event => {
     if (!event.detail || mode === "answer") return $("#answer").click();
+    const { book } = getEducationData();
+    const plate = book.plates[plateIndex];
     const box = art.getBoundingClientRect();
     const dx = event.clientX - box.left - box.width * plate.x / 100;
     const dy = event.clientY - box.top - box.height * plate.y / 100;
     if (Math.hypot(dx, dy) <= Math.max(22, box.width * .05)) {
-      respond("answer");
-      $("#reply").textContent = game.found + plate.answer;
+      mode = "answer";
+      foundByClick = true;
+      missedClick = false;
+      renderGameReply();
+      trackEvent("goldfish-found", { scene: plate.label, lang });
     } else {
-      respond("");
-      $("#reply").textContent = game.miss;
+      mode = "";
+      foundByClick = false;
+      missedClick = true;
+      renderGameReply();
     }
   };
 
+  $("#lang-toggle").onclick = () => {
+    const prev = lang;
+    lang = lang === "zh" ? "en" : "zh";
+    try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    renderLanguage();
+    trackEvent("lang-switch", { from: prev, to: lang, route: currentRoute });
+  };
+
   function showPage() {
+    const { bundle, pages } = getPages();
     const hash = location.hash.slice(1);
     const page = hash === "ai" ? "work" : hash === "parenting" ? "education" : hash;
     const route = Object.hasOwn(pages, page) ? page : "home";
+    const changed = !hasInitializedRoute || route !== currentRoute;
+    currentRoute = route;
+
     for (const link of document.querySelectorAll('nav a[href^="#"]')) {
       if (link.hash === "#" + route) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -490,10 +654,18 @@
     for (const section of document.querySelectorAll("[data-route]")) {
       section.hidden = section.dataset.route !== route;
     }
-    if (route === "education" && !plate) choose(book.plates[0]);
-    document.title = route === "home" ? author : pages[route].title + " · " + author;
+
+    document.title = route === "home" ? bundle.site.name : pages[route].title + " · " + bundle.site.name;
     window.scrollTo(0, 0);
+
+    if (hasInitializedRoute && changed) {
+      trackRouteView(route, document.title);
+      trackEvent("tab-view", { route, lang });
+    }
+    hasInitializedRoute = true;
   }
+
+  renderLanguage();
   window.addEventListener("hashchange", showPage);
   showPage();
 </script>
